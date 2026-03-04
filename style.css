@@ -1,0 +1,313 @@
+:root{
+  --bg: #f7f9ff;
+  --fg: #20242c;
+  --muted: #586173;
+  --card: rgba(255,255,255,0.85);
+  --card-border: rgba(200,210,230,0.9);
+  --accent: #4285f4;
+  --btn: #ffffff;
+  --btn-border: #c8d0e0;
+  --btn-hover: #e9eef9;
+  --ring: rgba(66,133,244,.35);
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  background: radial-gradient(1200px 800px at 50% 15%, #eaf1ff 0%, var(--bg) 60%);
+  color:var(--fg);
+  font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+canvas{display:block}
+
+.card{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:min(92vw,880px);
+  padding:28px;
+  border-radius:22px;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  box-shadow:0 16px 44px rgba(0,0,0,.08);
+  text-align:center;
+  opacity:0;
+  transition:opacity .2s ease;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.card.show{opacity:1}
+
+h1{
+  margin:0 0 8px;
+  font-size:clamp(34px,6vw,72px);
+  line-height:1.05;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:clamp(13px,1.8vw,16px);
+}
+
+.hr{
+  height:1px;
+  background:var(--btn-border);
+  margin:18px auto;
+  width:min(76%,640px);
+  opacity:.8;
+}
+
+.note{
+  margin:12px auto 0;
+  color:var(--muted);
+  font-size:clamp(14px,1.9vw,18px);
+  line-height:1.55;
+  max-width:720px;
+}
+
+.h2{
+  margin:6px 0 8px;
+  font-weight:700;
+  font-size:clamp(18px,3vw,28px);
+}
+
+.footer-hint{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:20vh;
+  color:var(--muted);
+  font-size:clamp(14px,2vw,14px);
+  font-weight:600;
+  pointer-events:none;
+}
+
+/* 按钮布局 */
+.row{
+  margin:18px auto 0;
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(2,minmax(180px,1fr));
+  max-width:720px;
+}
+.row.single{grid-template-columns:repeat(2,minmax(160px,1fr))}
+@media (max-width:520px){.row,.row.single{grid-template-columns:1fr}}
+
+/* 浅色按钮 */
+button.app{
+  appearance:none;
+  border:1px solid var(--btn-border);
+  background:var(--btn);
+  color:var(--fg);
+  padding:14px 18px;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.05);
+  transition:transform .08s ease, background .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+button.app:hover{
+  background:var(--btn-hover);
+  border-color:#b6c3e0;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+button.app:active{transform:translateY(1px) scale(.99)}
+button.app:focus-visible{
+  outline:0;
+  box-shadow:0 0 0 6px var(--ring),0 8px 24px rgba(0,0,0,.08);
+}
+
+.hidden{display:none!important}
+
+#splash-cover{
+  position:fixed;
+  inset:0;
+  display:block;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+
+/* =============== 曲库页面（第 3 个页面） =============== */
+
+.gallery{
+  margin-top:18px;
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+@media (max-width:640px){
+  .gallery{
+    grid-template-columns:1fr;
+  }
+}
+
+.song-card{
+  background:var(--btn);
+  border-radius:16px;
+  border:1px solid var(--btn-border);
+  padding:12px;
+  cursor:pointer;
+  text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.05);
+  transition:
+    transform .08s ease,
+    box-shadow .12s ease,
+    border-color .12s ease,
+    background .12s ease;
+}
+.song-card:hover{
+  background:var(--btn-hover);
+  border-color:#b6c3e0;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+  transform:translateY(-2px);
+}
+.song-card:active{
+  transform:translateY(0);
+}
+
+.cover{
+  width:100%;
+  height:400px;          
+  object-fit:cover;   
+  border-radius:12px;
+  display:block;
+  margin-bottom:8px;
+}
+
+
+.song-title{
+  font-size:14px;
+  font-weight:600;
+  color:var(--fg);
+}
+
+/* =============== 全屏 KTV 播放页（第 4 个页面） =============== */
+
+.card.full{
+  width:100vw;
+  height:100vh;
+  max-width:none;
+  border-radius:0;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  padding:16px;
+}
+
+.player-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+
+.back-btn{
+  appearance:none;
+  border-radius:999px;
+  border:1px solid var(--btn-border);
+  background:var(--btn);
+  padding:6px 12px;
+  font-size:14px;
+  cursor:pointer;
+  transition:
+    background .12s ease,
+    box-shadow .12s ease,
+    border-color .12s ease,
+    transform .08s ease;
+}
+.back-btn:hover{
+  background:var(--btn-hover);
+  border-color:#b6c3e0;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+}
+.back-btn:active{
+  transform:translateY(1px) scale(.99);
+}
+
+.mic-hint{
+  padding-bottom: -10px;;
+  font-size:30px;
+  color:var(--muted);
+  text-align:right;
+}
+
+.player-wrap{
+  margin-top:8px;
+  height:calc(100vh - 90px);
+  display:flex;
+  flex-direction:column;
+}
+
+.player-title{
+  font-size:16px;
+  font-weight:600;
+  margin:0 0 8px;
+  text-align:left;
+}
+
+.mv-frame {
+  width: 75%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 12px 36px rgba(0,0,0,.25);
+}
+
+
+/* 小屏幕适配 */
+@media (max-width:640px){
+  .card.full{
+    padding:10px;
+  }
+  .player-wrap{
+    height:calc(100vh - 80px);
+  }
+  .mv-frame{
+    border-radius:12px;
+  }
+}
+
+/* =============== 结束弹窗 =============== */
+
+/* 1. 确保弹窗覆盖全屏并使用 Flexbox 居中其唯一的子元素 */
+.end-modal{
+  position:fixed;
+  inset:0;
+  display:flex; 
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.35);
+  z-index:20;
+}
+
+/* 2. 【核心修改】弹窗内容包裹器：现在它负责整体的背景、边框、圆角和阴影 */
+.end-modal-content{
+  max-width:420px; 
+  width:100%;
+  background:var(--card); /* 统一设置背景 */
+  border:1px solid var(--card-border); /* 统一设置边框 */
+  border-radius:18px; /* 统一设置圆角 */
+  box-shadow:0 12px 32px rgba(0,0,0,.25); 
+  overflow: hidden; /* 确保内容在圆角内 */
+}
+
+/* 3. 【修改】标题：移除所有边框和圆角，减少底部的间距 */
+.end-modal-title{
+  /* 移除 background, border, border-radius */
+  padding:18px 22px 4px; /* 将底部填充进一步减小到 4px */
+  font-size:16px;
+  font-weight:600;
+  text-align:center;
+}
+
+/* 4. 【修改】按钮容器：移除所有边框和圆角，减少顶部的间距 */
+.end-modal .row{
+  /* 移除 background, border, border-radius */
+  padding:4px 22px 20px; /* 将顶部填充进一步减小到 4px */
+  grid-template-columns:1fr; 
+  max-width:none; 
+}
